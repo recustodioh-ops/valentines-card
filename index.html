@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Chloe 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #ff69b4, #ff1493, #8b0000);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-container {
+            perspective: 1000px;
+            width: 500px;
+            height: 400px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .front {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: 5px solid #ffd700;
+        }
+
+        .back {
+            background: linear-gradient(45deg, #fff8dc, #f5f5dc);
+            color: #8b0000;
+            transform: rotateY(180deg);
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            overflow-y: auto;
+        }
+
+        .hearts-bg {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        .hearts-bg:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .hearts-bg:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .hearts-bg:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 2s; }
+        .hearts-bg:nth-child(4) { bottom: 10%; right: 10%; animation-delay: 3s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1rem;
+            animation: sparkle 2s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="hearts-bg">💖</div>
+    <div class="hearts-bg">❤️</div>
+    <div class="hearts-bg">💕</div>
+    <div class="hearts-bg">💗</div>
+
+    <div class="card-container">
+        <div class="card" id="card">
+            <div class="card-face front">
+                💌 Click to Open 💌
+            </div>
+            <div class="card-face back">
+                <div>
+                    <h2>Happy Valentine's Day Chloe! 💖</h2>
+                    <p>Hi Chloe,</p>
+                    <p>I don't know how to say things perfectly, but you know I'm always honest with you. You matter to me more than you probably realize.</p>
+                    <p>Being around you is supercalifragilisticexpialidocious full of amazingness in a way that's hard to explain. It's not loud or complicated, it just feels right. You're super amazing, remember that.</p>
+                    <p>I believe in patience, and I'm not here to rush anything. I just wanted you to know that I genuinely care about you and appreciate every moment we share, even the quiet ones.</p>
+                    <p>And remember to always drink your water.</p>
+                    <p>Happy Valentine's Day 🤍</p>
+                    <p>-Joe-</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="instruction">Click the card to flip it!</div>
+
+    <script>
+        const card = document.getElementById('card');
+        const sparkles = document.getElementById('sparkles');
+
+        card.addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparkles.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        setInterval(createSparkle, 300);
+    </script>
+</body>
+</html>
